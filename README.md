@@ -2,7 +2,9 @@
 
 NewScriber is a high-fidelity, autonomous, end-to-end multilingual AI news editor, podcast scriptwriter, and voice briefing delivery network. 
 
-The system automates the entire ingestion-to-ear pipeline: it extracts tech and business news from multiple websites using **Firecrawl**, selects and ranks the best stories using an **Azure OpenAI-powered Editor Agent**, summarizes them, compiles them into natural dual-host conversational podcast scripts, renders lifelike synthetic voice dialogues using **Gemini TTS via OpenRouter**, transcodes the audio into multiple high-quality formats (WAV, MP3, OGG) using **ffmpeg**, hosts them on **Minio/Cloudflare R2**, generates self-healing **iTunes-compliant RSS feeds**, and serves a beautiful web **Visualizer Dashboard**.
+The system automates the entire ingestion-to-ear pipeline: it extracts tech and business news from multiple websites using **Firecrawl**, selects and ranks the best stories using an **Editor Agent on Kimi K2.5**, served from an Azure endpoint, summarizes them, compiles them into natural dual-host conversational podcast scripts, renders lifelike synthetic voice dialogues using **Gemini TTS via OpenRouter**, transcodes the audio into multiple high-quality formats (WAV, MP3, OGG) using **ffmpeg**, hosts them on **Minio/Cloudflare R2**, generates self-healing **iTunes-compliant RSS feeds**, and serves a beautiful web **Visualizer Dashboard**.
+
+> **Models.** "Azure OpenAI" in this README names the Azure endpoint type; the editor and script writer run on Kimi K2.5. This repository is the June 2026 snapshot. Production NewScriber now runs its language models through a multi-provider fallback with Vertex AI as backup, and its voices on Gemini TTS.
 
 ---
 
@@ -29,7 +31,7 @@ NewScriber is fully containerized, secure, and optimized for both local developm
 
 ### 4. Advanced AI & Media Integration
 *   **Firecrawl v2**: Scrapes publication index feeds and extracts raw markdown articles, stripping paywalls, listicles, and clutter.
-*   **Azure OpenAI (Kimi-K2.5)**: Powers the **Autonomous AI Editor** to filter, select, and summarize the best 7-10 stories from the past 24 hours, and compiles them into alternating dual-host scripts.
+*   **Kimi K2.5 on Azure** (an OpenAI-compatible endpoint, not an OpenAI model): Powers the **Autonomous AI Editor** to filter, select, and summarize the best 7-10 stories from the past 24 hours, and compiles them into alternating dual-host scripts.
 *   **OpenRouter (Gemini-3.1-Flash-TTS)**: Synthesizes high-fidelity, expressive natural speech using gender-balanced, localized voice mappings.
 *   **Minio / Cloudflare R2**: Securely hosts public WAV/MP3/OGG podcast files, custom cover arts, and RSS XML feeds.
 
